@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script type="text/javascript" nonce="9754ac6eea63476990950e9ea15" src="//local.adguard.org?ts=1798542997192&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA3ZTA4Y2I2MWY3MTgzNDc5MDAwNjYzYzQ1NDI5MmVhYTA1YjA0MjIxYTAwMzQxZDISCxIHEOv_uqGzDRgB%26filename%3Dkp_mzrb_44_2026_full_guide-v16.html%26opi%3D103135050&amp;app=browser.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="9754ac6eea63476990950e9ea15" src="//local.adguard.org?ts=1798542997192&amp;name=AdGuard%20Extra&amp;type=user-script"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%230D3B66'/%3E%3Ccircle cx='60' cy='60' r='47' fill='%231B6B8A' stroke='%23F4F7F9' stroke-width='2.5'/%3E%3Cpath d='M60 88 C36 72 28 56 35 43 C40 34 52 35 60 45 C68 35 80 34 85 43 C92 56 84 72 60 88 Z' fill='%23D63A2F' stroke='%23F4F7F9' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpolyline points='20,63 40,63 47,51 54,77 62,40 70,71 76,63 100,63' fill='none' stroke='%23F4F7F9' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Диагностика и лечение острых форм ИБС — внутренний справочник и калькуляторы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0D3B66;
+    --secondary: #1B6B8A;
+    --primary-light: #E8F1F6;
+    --accent: #D63A2F;
+    --accent-light: #FDECEA;
+    --success: #1B7A54;
+    --success-light: #E9F6F0;
+    --warning: #B5740B;
+    --warning-light: #FEF7E8;
+    --text: #162635;
+    --muted: #5A6B7C;
+    --border: #CBD7E2;
+    --bg: #F4F7F9;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(13, 59, 102, 0.10);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #fff;
+    padding: 26px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: left;
+  }
+  .emblem-badge {
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--bg);
+    padding: 4px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  header h1 {
+    margin: 0;
+    font-family: "Montserrat", "Inter", sans-serif;
+    font-size: 1.42rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+  }
+  header .subtitle {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.88);
+    font-weight: 400;
+  }
+  .controls {
+    padding: 18px 28px;
+    background: var(--primary-light);
+    border-bottom: 1px solid var(--border);
+  }
+  .select-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .select-row label {
+    font-weight: 600;
+    color: var(--primary);
+  }
+  select {
+    flex: 1;
+    min-width: 280px;
+    padding: 10px 14px;
+    font-size: 0.98rem;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-btn {
+    background: #fff;
+    border: 1px solid #B0C6D8;
+    color: var(--primary);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { background: #DCE9F2; }
+  .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .nav-btn.calc-btn {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-btn.calc-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  main {
+    padding: 26px 28px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  h2 {
+    font-family: "Montserrat", "Inter", sans-serif;
+    color: var(--primary);
+    margin-top: 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-light);
+    font-size: 1.3rem;
+  }
+  h3 {
+    font-family: "Montserrat", "Inter", sans-serif;
+    color: var(--secondary);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 1.06rem;
+  }
+  ul {
+    margin: 6px 0 14px 0;
+    padding-left: 22px;
+  }
+  li { margin-bottom: 6px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--accent-light); color: var(--accent); }
+  .badge-green { background: var(--success-light); color: var(--success); }
+  .badge-yellow { background: var(--warning-light); color: var(--warning); }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .box {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+    border-left: 4px solid var(--primary);
+    background: #F4F7F9;
+  }
+  .box-alert {
+    border-left-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .box-warn {
+    border-left-color: var(--warning);
+    background: var(--warning-light);
+  }
+  .box-ok {
+    border-left-color: var(--success);
+    background: var(--success-light);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #F9FBFD; }
+  .table-wrap { overflow-x: auto; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .card-panel {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    background: #FBFDFE;
+  }
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .chk-item input {
+    margin-top: 4px;
+    transform: scale(1.15);
+    cursor: pointer;
+  }
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+  .form-group input[type="number"], .form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .result-banner {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .score-big {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  footer {
+    padding: 14px 28px;
+    background: #F4F7F9;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  footer a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="emblem-badge" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="56" fill="#0D3B66"/>
+        <circle cx="60" cy="60" r="47" fill="#1B6B8A" stroke="#F4F7F9" stroke-width="2.5"/>
+        <path d="M60 88 C36 72 28 56 35 43 C40 34 52 35 60 45 C68 35 80 34 85 43 C92 56 84 72 60 88 Z" fill="#D63A2F" stroke="#F4F7F9" stroke-width="2.5" stroke-linejoin="round"/>
+        <polyline points="20,63 40,63 47,51 54,77 62,40 70,71 76,63 100,63" fill="none" stroke="#F4F7F9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Диагностика и лечение острых форм ишемической болезни сердца — справочник и калькуляторы</h1>
+      <div class="subtitle">Клинический протокол • Интерактивные алгоритмы и калькуляторы</div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="select-row">
+      <label for="sectionSelect">Выберите раздел справочника:</label>
+      <select id="sectionSelect" onchange="showSection(this.value)">
+        <option value="sec1">1. Классификация ОКС и этапы оказания медицинской помощи</option>
+        <option value="sec2">2. Диагностика: ЭКГ-критерии и высокочувствительный тропонин</option>
+        <option value="sec3">3. Стратификация риска (Killip, GRACE, ARC-HBR)</option>
+        <option value="sec4">4. ОКС с подъемом сегмента ST (ОКСпST): ТЛТ (показания, дозы) и реперфузия</option>
+        <option value="sec5">5. Интерактивный чек-лист противопоказаний к ТЛТ</option>
+        <option value="sec6">6. ОКС без подъема сегмента ST (ОКСбпST): инвазивная стратегия</option>
+        <option value="sec7">7. Антитромботическая и базисная терапия (антиагреганты, ривароксабан, БАБ, иАПФ/БРА, АМР, статины, эзетимиб)</option>
+        <option value="sec8">8. Ведение осложнений ОКС и реабилитация</option>
+        <option value="sec_trop">★ Калькулятор высокочувствительного тропонина</option>
+        <option value="sec_grace">★ Калькулятор риска GRACE</option>
+      </select>
+    </div>
+
+    <div class="quick-nav" id="quickNav">
+      <button class="nav-btn active" data-target="sec1" onclick="showSection('sec1')">1. Классификация</button>
+      <button class="nav-btn" data-target="sec2" onclick="showSection('sec2')">2. ЭКГ и тропонин</button>
+      <button class="nav-btn" data-target="sec3" onclick="showSection('sec3')">3. Шкалы риска</button>
+      <button class="nav-btn" data-target="sec4" onclick="showSection('sec4')">4. ОКСпST и ТЛТ</button>
+      <button class="nav-btn" data-target="sec5" onclick="showSection('sec5')">5. Противопоказания к ТЛТ</button>
+      <button class="nav-btn" data-target="sec6" onclick="showSection('sec6')">6. ОКСбпST</button>
+      <button class="nav-btn" data-target="sec7" onclick="showSection('sec7')">7. Фармакотерапия</button>
+      <button class="nav-btn" data-target="sec8" onclick="showSection('sec8')">8. Осложнения и реабилитация</button>
+      <button class="nav-btn calc-btn" data-target="sec_trop" onclick="showSection('sec_trop')">★ Калькулятор тропонина</button>
+      <button class="nav-btn calc-btn" data-target="sec_grace" onclick="showSection('sec_grace')">★ Калькулятор GRACE</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- РАЗДЕЛ 1 -->
+    <section id="sec1" class="section active">
+      <h2>1. Классификация ОКС и этапы оказания медицинской помощи</h2>
+      <p>Клинический протокол регламентирует диагностику и лечение взрослых пациентов с острыми формами ИБС на <strong>амбулаторном этапе</strong>, этапе <strong>скорой медицинской помощи (СМП)</strong> и в <strong>стационарных условиях</strong>.</p>
+      <h3>Рабочие клинические формы ОКС (до верификации некроза миокарда):</h3>
+      <ul>
+        <li><strong>ОКС с подъемом сегмента ST (ОКСпST):</strong> ангинозный приступ (или его эквиваленты) со стойкой элевацией сегмента ST ≥ 20 мин или впервые возникшей/предположительно новой блокадой ножки пучка Гиса (БЛНПГ/БПНПГ) при наличии ишемических симптомов.</li>
+        <li><strong>ОКС без подъема сегмента ST (ОКСбпST):</strong> клиническая картина острой ишемии миокарда без стойкого подъема сегмента ST (депрессия ST, инверсия/псевдонормализация зубца T, транзиторный подъем ST или нормальная ЭКГ).</li>
+      </ul>
+      <h3>Нозологические формы после проведения диагностики (тропонин, ЭКГ, визуализация):</h3>
+      <ul>
+        <li><strong>Инфаркт миокарда (ИМ) с подъемом сегмента ST (ИМпST)</strong> и <strong>ИМ без подъема сегмента ST (ИМбпST)</strong> — выделяются клинические типы ИМ 1–5 (4-е универсальное определение ИМ).</li>
+        <li><strong>Нестабильная стенокардия (НС):</strong> ишемия миокарда в покое или при минимальной нагрузке без острого повреждения кардиомиоцитов (нормальный уровень сердечного тропонина).</li>
+      </ul>
+      <div class="box">
+        <strong>Маршрутизация:</strong> Пациенты с ОКСпST и ОКСбпST очень высокого/высокого риска подлежат экстренной госпитализации в организации здравоохранения, имеющие рентгеноперационную для выполнения чрескожного коронарного вмешательства (ЧКВ) в режиме 24/7.
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2 -->
+    <section id="sec2" class="section">
+      <h2>2. Диагностика: ЭКГ-критерии и высокочувствительный тропонин</h2>
+      <ul>
+        <li><strong>Регистрация ЭКГ в 12 отведениях:</strong> должна быть выполнена и интерпретирована в течение <strong>≤ 10 минут</strong> от первого медицинского контакта (ПМК).</li>
+        <li><strong>Серийная регистрация ЭКГ:</strong> при сохраняющемся подозрении на ОКС и недиагностической исходной ЭКГ выполняется повторная запись каждые 15–30 минут в первые 2 часа, далее при любом рецидиве боли.</li>
+        <li><strong>Трансторакальная ЭхоКГ:</strong> выполняется при неинформативности ЭКГ и тропонина (оценка локальной сократимости, ФВ ЛЖ, исключение механических осложнений, расслоения аорты, ТЭЛА).</li>
+      </ul>
+
+      <h3>Правила записи дополнительных отведений ЭКГ:</h3>
+      <div class="table-wrap"><table id="tblExtraLeads"></table></div>
+
+      <h3>ЭКГ-критерии элевации сегмента ST (в точке J, минимум в 2 смежных отведениях):</h3>
+      <div class="table-wrap"><table id="tblStElev"></table></div>
+
+      <h3>Критерии патологического зубца Q (признак перенесенного/сформировавшегося ИМ):</h3>
+      <div class="table-wrap"><table id="tblPathQ"></table></div>
+
+      <h3>Клинические критерии инфаркта миокарда 1–5 типов (4-е универсальное определение ИМ):</h3>
+      <div class="table-wrap"><table id="tblMiTypes"></table></div>
+
+      <h3>Алгоритм оценки высокочувствительного сердечного тропонина (hs-cTn): <a href="#sec_trop" onclick="showSection('sec_trop'); return false;" style="font-size:0.9rem; font-weight:600; color:var(--accent); text-decoration:none; margin-left:8px;">★ Открыть калькулятор</a></h3>
+      <div class="box">
+        <strong>Правило 3-го часа:</strong> Если пациент остается в «серой зоне» (наблюдения) после забора 0 ч / 1 ч или 0 ч / 2 ч, выполняется повторное определение hs-cTn через <strong>3 часа</strong> от исходного. Диагностически значимым приростом (подтверждением острого повреждения/ИМ) считается относительное изменение концентрации <strong>&gt; 50%</strong> (при исходном уровне ≤ 99-го перцентиля) или <strong>&gt; 20%</strong> (при исходно повышенном уровне &gt; 99-го перцентиля) в сочетании с клиническими признаками ишемии.
+      </div>
+      <div class="table-wrap"><table id="tblTrop"></table></div>
+    </section>
+
+    <!-- РАЗДЕЛ 3 -->
+    <section id="sec3" class="section">
+      <h2>3. Стратификация риска (Killip, GRACE, ARC-HBR)</h2>
+      <h3>Классификация острой сердечной недостаточности при ИМ по Killip:</h3>
+      <table>
+        <thead>
+          <tr><th>Класс</th><th>Клинические признаки</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Killip I</strong></td><td>Нет клинических признаков сердечной недостаточности (хрипов в легких и III тона нет).</td></tr>
+          <tr><td><strong>Killip II</strong></td><td>Влажные хрипы в нижних отделах легких (&lt; 50% легочных полей), ритм галопа (III тон), набухание шейных вен.</td></tr>
+          <tr><td><strong>Killip III</strong></td><td>Выраженный отек легких (влажные хрипы &gt; 50% поверхности легочных полей).</td></tr>
+          <tr><td><strong>Killip IV</strong></td><td>Кардиогенный шок (САД &lt; 90 мм рт. ст. на фоне признаков гипоперфузии тканей).</td></tr>
+        </tbody>
+      </table>
+      <h3>Инструменты оценки ишемического и геморрагического риска:</h3>
+      <ul>
+        <li><strong>Шкала GRACE:</strong> <a href="#sec_grace" onclick="showSection('sec_grace'); return false;" style="font-size:0.9rem; font-weight:600; color:var(--accent); text-decoration:none; margin-left:6px;">★ Открыть калькулятор</a> обязательна для оценки риска госпитальной и 6-месячной летальности при ОКСбпST и выбора сроков инвазивной стратегии (&gt; 140 баллов — высокий риск, ранняя КАГ ≤ 24 ч).</li>
+        <li><strong>Критерии ARC-HBR (высокий риск кровотечений):</strong> наличие ≥ 1 большого критерия (СКФ &lt; 30 мл/мин, Hb &lt; 110 г/л, тромбоциты &lt; 100×10⁹/л, потребность в длительной пероральной антикоагуляции, перенесенный геморрагический инсульт/внутричерепное кровоизлияние, активное кровотечение или недавнее большое кровотечение за последние 6 мес., цирроз печени с портальной гипертензией, активное злокачественное новообразование) или ≥ 2 малых критериев (возраст ≥ 75 лет, СКФ 30–59 мл/мин, Hb 110–129 г/л для мужчин / 110–119 г/л для женщин, ишемический инсульт в анамнезе и др.).</li>
+      </ul>
+    </section>
+
+    <!-- РАЗДЕЛ 4 -->
+    <section id="sec4" class="section">
+      <h2>4. ОКС с подъемом сегмента ST (ОКСпST): ТЛТ (показания, дозы) и реперфузия</h2>
+      <div class="box box-alert">
+        <strong>Главный принцип реперфузии:</strong> Неотложная реперфузионная терапия показана всем пациентам с симптомами ишемии длительностью <strong>≤ 12 часов</strong> и стойкой элевацией сегмента ST (или предполагаемо новой БЛНПГ). Приоритетный метод — <strong>первичное ЧКВ</strong>, если оно может быть выполнено в пределах <strong>≤ 120 минут</strong> от момента постановки диагноза ОКСпST.
+      </div>
+      <h3>Подробные показания к проведению тромболитической терапии (ТЛТ) (внутренние критерии):</h3>
+      <p><strong>1. Основные критерии (необходимы одновременно все при отсутствии противопоказаний; см. раздел 5):</strong></p>
+      <ul>
+        <li><strong>Клинический критерий:</strong> типичная боль в грудной клетке ишемического характера продолжительностью <strong>≥ 30 минут</strong>, не купирующаяся повторным приемом нитроглицерина, либо эквивалентные ишемические симптомы.</li>
+        <li><strong>ЭКГ-критерии:</strong> стойкий подъем сегмента ST <strong>≥ 1 мм</strong> по меньшей мере в двух смежных стандартных отведениях и/или <strong>≥ 1,5–2 мм и выше</strong> в двух смежных грудных отведениях; <strong>либо</strong> впервые возникшая полная БЛНПГ; <strong>либо</strong> наличие идиовентрикулярного ритма.</li>
+        <li><strong>Временной критерий:</strong> время от начала появления или усиления ангинозных симптомов <strong>&lt; 12 часов</strong> (наибольшая эффективность — в «золотое окно» <strong>0–3 часа</strong>).</li>
+        <li><strong>Организационный критерий:</strong> невозможность организовать быструю транспортировку пациента в течение <strong>60 минут</strong> с момента первичного медицинского контакта в ЧКВ-центр.</li>
+        <li><strong>Условие безопасности:</strong> отсутствие медицинских противопоказаний к ТЛТ (см. раздел 5).</li>
+      </ul>
+      <p><strong>2. Особые клинические ситуации:</strong></p>
+      <ul>
+        <li><strong>Кардиогенный шок:</strong> при невозможности выполнить ЧКВ в срок <strong>до 120 минут</strong> с момента постановки диагноза «ОКС» проводится ТЛТ — <strong>при условии, что разрыв миокарда исключен</strong>.</li>
+        <li><strong>Стойкая ишемия &gt; 12 часов:</strong> при наличии стойкого и (или) рецидивирующего болевого синдрома и сохраняющегося подъема ST (и/или новой полной БЛНПГ) реперфузионная терапия выполняется и в сроки <strong>более 12 часов</strong> (при возможности предпочтительнее максимально быстрый перевод на ЧКВ).</li>
+        <li><strong>Госпитальный этап без ЧКВ:</strong> если ТЛТ не выполнена на догоспитальном этапе бригадой СМП, при наличии показаний она проводится в ОАРиИТ стационара.</li>
+      </ul>
+      <p><strong>3. Когда ТЛТ / реперфузия не показана или выбирается иная тактика:</strong></p>
+      <ul>
+        <li><strong>Асимптомные стабильные пациенты &gt; 48 часов:</strong> реперфузионная терапия <strong>не показана</strong>.</li>
+        <li><strong>Асимптомные стабильные пациенты 12–48 часов:</strong> доставка в больничную организацию (по дорожной карте) для решения вопроса о ЧКВ.</li>
+        <li><strong>Поздно обратившиеся (&gt; 12 ч) с ишемией/нестабильностью/аритмиями:</strong> максимально быстрая доставка в ЧКВ-центр для выполнения ЧКВ.</li>
+        <li><strong>Абсолютные противопоказания / отказ от ТЛТ:</strong> транспортировка на первичное ЧКВ (при относительных противопоказаниях — индивидуальная оценка риск/польза).</li>
+      </ul>
+      <p><strong>4. Целевые сроки и обязательный контроль после начала ТЛТ:</strong></p>
+      <ul>
+        <li><strong>Время начала ТЛТ:</strong> на догоспитальном этапе — <strong>в течение 10 минут</strong> от момента постановки диагноза ОКСспсST.</li>
+        <li><strong>Оценка эффективности (через 60–90 минут):</strong> уменьшение или полное исчезновение болевого синдрома + снижение сегмента ST <strong>&gt; 50%</strong> от исходного уровня в отведении с максимальным подъемом.</li>
+        <li><strong>Фармакоинвазивная стратегия:</strong> при неэффективности ТЛТ — максимально быстрое «спасительное» ЧКВ; при успешной ТЛТ — перевод в ЧКВ-центр для КАГ и ЧКВ в интервале <strong>2–24 часа</strong> от начала тромболизиса.</li>
+      </ul>
+      <h3>Рекомендуемые дозы тромболитических препаратов (предпочтение фибрин-специфическим):</h3>
+      <table>
+        <thead>
+          <tr><th>Препарат</th><th>Режим дозирования и введения</th><th>Возрастные и весовые корректировки</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Тенектеплаза</strong><br><span class="badge badge-green">Препарат выбора</span></td>
+            <td>Однократный в/в болюс за 5–10 сек в зависимости от массы тела:<br>• &lt; 60 кг: <strong>30 мг</strong> (6000 ЕД)<br>• 60 – &lt; 70 кг: <strong>35 мг</strong> (7000 ЕД)<br>• 70 – &lt; 80 кг: <strong>40 мг</strong> (8000 ЕД)<br>• 80 – &lt; 90 кг: <strong>45 мг</strong> (9000 ЕД)<br>• ≥ 90 кг: <strong>50 мг</strong> (10 000 ЕД)</td>
+            <td><strong>Пациенты ≥ 75 лет:</strong> вводится <strong>50% от расчетной дозы</strong> по массе тела (для снижения риска внутричерепных кровоизлияний).</td>
+          </tr>
+          <tr>
+            <td><strong>Алтеплаза</strong><br><span class="badge badge-blue">Фибрин-специфичный</span></td>
+            <td>Ускоренный режим (90 мин):<br>1) <strong>15 мг</strong> в/в болюсно;<br>2) далее <strong>0,75 мг/кг</strong> в/в капельно за 30 мин (не более 50 мг);<br>3) далее <strong>0,5 мг/кг</strong> в/в капельно за 60 мин (не более 35 мг).<br>Максимальная суммарная доза — <strong>100 мг</strong>.</td>
+            <td>У пациентов с массой тела &lt; 65 кг доза рассчитывается строго на массу тела (суммарно не более 1,5 мг/кг).</td>
+          </tr>
+          <tr>
+            <td><strong>Стрептокиназа</strong><br><span class="badge badge-yellow">Нефибрин-специфичный</span></td>
+            <td><strong>1 500 000 МЕ</strong> в/в инфузионно (на 100 мл 0,9% NaCl или 5% глюкозы) в течение <strong>30–60 минут</strong>.</td>
+            <td>Применяется только при недоступности фибрин-специфических препаратов. Противопоказана при введении стрептокиназы в анамнезе.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Сопутствующая антитромботическая терапия при проведении ТЛТ:</h3>
+      <ul>
+        <li><strong>Ацетилсалициловая кислота (АСК):</strong> нагрузочная доза <strong>150–300 мг</strong> внутрь (разжевать) или 75–250 мг в/в, далее 75–100 мг/сут.</li>
+        <li><strong>Клопидогрел:</strong> пациентам <strong>≤ 75 лет</strong> — нагрузочная доза <strong>300 мг</strong> внутрь; пациентам <strong>&gt; 75 лет</strong> — нагрузочная доза <strong>не дается</strong> (сразу поддерживающая доза <strong>75 мг</strong> 1 раз/сут). Тикагрелор и прасугрел во время ТЛТ не применяются (переход возможен не ранее чем через 48 ч после ТЛТ).</li>
+        <li><strong>Антикоагулянты (до реваскуляризации, но не более 8 дней):</strong>
+          <ul>
+            <li><strong>Эноксапарин</strong> (предпочтительно): <strong>&lt; 75 лет</strong> — 30 мг в/в болюсно, через 15 мин 1 мг/кг п/к каждые 12 ч (первые 2 п/к дозы не более 100 мг); <strong>≥ 75 лет</strong> — <strong>без в/в болюса</strong>, сразу 0,75 мг/кг п/к каждые 12 ч (первые 2 дозы не более 75 мг). При КК &lt; 30 мл/мин — 1 мг/кг 1 раз/сут.</li>
+            <li><strong>Нефракционированный гепарин (НФГ):</strong> 60 МЕ/кг в/в болюсно (макс. 4000 МЕ), далее инфузия 12 МЕ/кг/ч (макс. 1000 МЕ/ч) в течение 24–48 ч под контролем АЧТВ (целевое 50–70 сек).</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- РАЗДЕЛ 5 -->
+    <section id="sec5" class="section">
+      <h2>5. Интерактивный чек-лист противопоказаний к ТЛТ</h2>
+      <p>Отметьте выявленные у пациента факторы перед принятием решения о введении тромболитика:</p>
+      <div class="grid-2">
+        <div class="card-panel">
+          <h3 style="margin-top:0; color:var(--accent);">Абсолютные противопоказания</h3>
+          <label class="chk-item"><input type="checkbox" class="tlt-abs" onchange="evalTLT()"> Геморрагический инсульт или инсульт неуточненного генеза любой давности</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-abs" onchange="evalTLT()"> Ишемический инсульт в течение предшествующих 6 месяцев</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-abs" onchange="evalTLT()"> Повреждение или новообразование ЦНС, артериовенозная мальформация</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-abs" onchange="evalTLT()"> Недавняя серьезная травма, хирургическое вмешательство или травма головы (в течение 1 месяца)</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-abs" onchange="evalTLT()"> Желудочно-кишечное кровотечение в течение последнего месяца</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-abs" onchange="evalTLT()"> Известный геморрагический диатез / активное кровотечение (исключая менструации)</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-abs" onchange="evalTLT()"> Расслоение аорты (или обоснованное подозрение на него)</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-abs" onchange="evalTLT()"> Пункция некомпрессируемых сосудов в течение последних 24 часов (биопсия печени, люмбальная пункция и др.)</label>
+        </div>
+        <div class="card-panel">
+          <h3 style="margin-top:0; color:var(--warning);">Относительные противопоказания</h3>
+          <label class="chk-item"><input type="checkbox" class="tlt-rel" onchange="evalTLT()"> Транзиторная ишемическая атака (ТИА) в течение предшествующих 6 месяцев</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-rel" onchange="evalTLT()"> Текущий прием пероральных антикоагулянтов (варфарин, ПОАК)</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-rel" onchange="evalTLT()"> Беременность или первая неделя после родов</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-rel" onchange="evalTLT()"> Рефрактерная артериальная гипертензия (САД &gt; 180 мм рт. ст. и/или ДАД &gt; 110 мм рт. ст.)</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-rel" onchange="evalTLT()"> Тяжелое заболевание печени (печеночная недостаточность)</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-rel" onchange="evalTLT()"> Инфекционный эндокардит</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-rel" onchange="evalTLT()"> Активная пептическая язва желудка/ДПК</label>
+          <label class="chk-item"><input type="checkbox" class="tlt-rel" onchange="evalTLT()"> Длительная или травматичная сердечно-легочная реанимация (СЛР)</label>
+        </div>
+      </div>
+      <div id="tltResult" class="result-banner box-ok">
+        <strong>Заключение:</strong> Абсолютных и относительных противопоказаний не отмечено. При наличии показаний (ОКСпST ≤ 12 ч и невозможности первичного ЧКВ ≤ 120 мин) проведение ТЛТ допустимо.
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 6 -->
+    <section id="sec6" class="section">
+      <h2>6. ОКС без подъема сегмента ST (ОКСбпST): инвазивная стратегия</h2>
+      <p>Выбор сроков выполнения коронароангиографии (КАГ) определяется категорией риска:</p>
+      <table>
+        <thead>
+          <tr><th>Категория риска</th><th>Клинические и диагностические критерии</th><th>Срок выполнения КАГ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-red">Очень высокий риск</span></td>
+            <td>Гемодинамическая нестабильность / кардиогенный шок; рефрактерная или рецидивирующая боль в груди несмотря на терапию; жизнеугрожающие аритмии (ФЖ/ЖТ) или остановка сердца; механические осложнения ИМ; острая сердечная недостаточность, связанная с ишемией; динамика ST-T (особенно интермиттирующая элевация ST).</td>
+            <td><strong>Немедленно (&lt; 2 часов)</strong> по аналогии с ОКСпST</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-yellow">Высокий риск</span></td>
+            <td>Подтвержденный диагноз ИМбпST (динамика сердечного тропонина); динамические изменения сегмента ST или зубца T (симптомные или бессимптомные); оценка по шкале <strong>GRACE &gt; 140 баллов</strong>.</td>
+            <td><strong>Ранняя КАГ (&lt; 24 часов)</strong></td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-green">Низкий риск</span></td>
+            <td>Отсутствие критериев очень высокого и высокого риска (GRACE ≤ 140 баллов, нормальный тропонин в динамике, отсутствие депрессии ST).</td>
+            <td><strong>Селективная инвазивная стратегия</strong> (после неинвазивного стресс-теста или КТ-КАГ)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- РАЗДЕЛ 7 -->
+    <section id="sec7" class="section">
+      <h2>7. Антитромботическая и базисная терапия</h2>
+      <h3>Двойная антиагрегантная терапия (ДДАТ): АСК + ингибитор P2Y12</h3>
+      <ul>
+        <li><strong>АСК:</strong> 150–300 мг нагрузочная доза (разжевать), далее 75–100 мг/сут неопределенно долго.</li>
+        <li><strong>Тикагрелор (препарат выбора при ОКС без ТЛТ):</strong> нагрузочная доза <strong>180 мг</strong>, далее <strong>90 мг 2 раза/сут</strong> в течение 12 мес.
+          <ul>
+            <li><strong>Возрастные ограничения при применении тикагрелора:</strong> противопоказан лицам <strong>моложе 18 лет</strong> (безопасность и эффективность не установлены). У пациентов <strong>≥ 75 лет</strong> коррекция дозы не требуется, однако возраст ≥ 75 лет относится к малым критериям высокого риска кровотечений (ARC-HBR), что требует тщательного мониторинга и обязательной гастропротекции ИПП; при сочетании с другими факторами риска кровотечений или после ТЛТ в первые 48 часов предпочтение отдается клопидогрелу.</li>
+          </ul>
+        </li>
+        <li><strong>Прасугрел:</strong> 60 мг нагрузочная доза, далее 10 мг 1 раз/сут (только после уточнения коронарной анатомии перед ЧКВ при ОКСбпST; противопоказан при инсульте/ТИА в анамнезе; у пациентов ≥ 75 лет или массой тела &lt; 60 кг — поддерживающая доза 5 мг/сут или предпочтение альтернативным средствам).</li>
+        <li><strong>Клопидогрел:</strong> 300–600 мг нагрузочная доза (300 мг при ТЛТ у лиц ≤ 75 лет; без нагрузочной дозы при ТЛТ у лиц &gt; 75 лет), далее 75 мг 1 раз/сут. Применяется при недоступности/противопоказаниях к тикагрелору и прасугрелу, а также при необходимости приема антикоагулянтов.</li>
+      </ul>
+      <h3>Подробная антикоагулянтная терапия</h3>
+      <div class="table-wrap"><table id="tblAnticoag"></table></div>
+      <ul>
+        <li><strong>Общие правила:</strong> не рекомендуется совместное назначение НФГ с низкомолекулярными гепаринами. После неосложненного ЧКВ парентеральные антикоагулянты отменяются сразу; при осложнениях (неприкрытая диссекция, недораскрытие стента, тромботические массы, <em>no-reflow</em>) — инфузия гепарина до 24 ч под контролем АЧТВ.</li>
+        <li><strong>Переход на ЧКВ после консервативной терапии с фондапаринуксом:</strong> перед началом ЧКВ однократно в/в болюсно вводится гепарин 70–100 МЕ/кг (целевой АВСК 250–350 с).</li>
+        <li><strong>Пациенты на длительной пероральной антикоагуляции (ОАК):</strong> ЧКВ выполняется без прерывания ОАК; при АВК и МНО &gt; 2,5 интраоперационно НФГ не вводится; при ПОАК дополнительно в/в эноксапарин 0,5 мг/кг или гепарин 60 МЕ/кг; нагрузочные дозы ингибиторов P2Y12 не назначаются. Применяется тройная терапия (ОАК + АСК 75–100 мг + клопидогрел 75 мг) по схеме ниже.</li>
+      </ul>
+
+      <h3>Применение ривароксабана при острых формах ИБС</h3>
+      <table>
+        <thead>
+          <tr><th>Клиническая ситуация</th><th>Режим дозирования и длительность</th><th>Ограничения и противопоказания</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ОКС в сочетании с фибрилляцией предсердий (ФП)</strong> или другими показаниями к лечебной антикоагуляции</td>
+            <td><strong>20 мг 1 раз/сут</strong> (при КК 15–49 мл/мин — <strong>15 мг 1 раз/сут</strong>).<br><strong>Схема после ЧКВ:</strong><br>• <em>Тройная терапия</em> (ривароксабан + АСК + клопидогрел) — до <strong>7 дней</strong> (при высоком ишемическом риске — до <strong>1 мес.</strong>);<br>• <em>Двойная терапия</em> (ривароксабан + клопидогрел) — до <strong>6–12 мес.</strong> (в зависимости от риска ARC-HBR);<br>• Далее — монотерапия ривароксабаном.</td>
+            <td>Запрещена комбинация с тикагрелором и прасугрелом (только клопидогрел!). Обязательна профилактика ИПП (пантопразол/рабепразол).</td>
+          </tr>
+          <tr>
+            <td><strong>Вторичная профилактика атеротромбоза после ОКС без ФП</strong> (сосудистая доза)</td>
+            <td><strong>2,5 мг 2 раза/сут</strong> в дополнение к АСК 75–100 мг (или АСК + клопидогрел 75 мг) у пациентов с высоким ишемическим и низким геморрагическим риском.<br><strong>Сроки приема:</strong> назначается после стабилизации ОКС (не ранее чем через 24 ч от госпитализации и после отмены парентеральных антикоагулянтов); продолжительность комбинированной терапии составляет <strong>до 12 месяцев</strong>.</td>
+            <td>Абсолютно противопоказан при любом <strong>инсульте или ТИА в анамнезе</strong> (независимо от давности), при КК &lt; 15 мл/мин, высоком риске кровотечений (ARC-HBR) и в комбинации с тикагрелором/прасугрелом.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Бета-адреноблокаторы (БАБ) при отсутствии медицинских противопоказаний</h3>
+      <table>
+        <thead>
+          <tr><th>Путь введения и препарат</th><th>Лекарственные формы</th><th>Показания и режим дозирования</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Инъекционный БАБ:<br>Метопролол</strong></td>
+            <td>Раствор для в/в введения 1 мг/мл (5 мл)</td>
+            <td>При тахикардии с <strong>ЧСС &gt; 100 уд/мин</strong>, <strong>АД &gt; 140/90 мм рт. ст.</strong> (при отсутствии АВ-блокад 2–3 степени, бронхиальной астмы, ОСН): в/в струйно по <strong>5 мг с интервалом 5 минут</strong> (максимальная доза <strong>15 мг</strong>) под контролем ЧСС и АВ-проводимости.</td>
+          </tr>
+          <tr>
+            <td><strong>Пероральный БАБ (предпочтительный):<br>Метопролол</strong></td>
+            <td>• Таблетки 25 мг, 50 мг, 100 мг<br>• Через 2 суток: табл. пролонгированного действия 12,5; 25; 50; 100 мг; табл. с замедленным высвобождением п/о 50; 100 мг; капсулы с пролонгированным высвобождением 50; 100 мг</td>
+            <td><strong>25–100 мг внутрь 2–3 раза в сутки</strong>.<br><strong>Через 2 суток</strong> проводится замена на пролонгированный метопролол <strong>50–200 мг внутрь 1 раз в сутки</strong> (из группы пероральных БАБ следует отдавать предпочтение метопрололу).</td>
+          </tr>
+          <tr>
+            <td><strong>Пероральный БАБ:<br>Бисопролол</strong></td>
+            <td>Таблетки 5 мг</td>
+            <td><strong>2,5–10 мг 1 раз в сутки</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Пероральный БАБ:<br>Карведилол</strong></td>
+            <td>Таблетки 3,125 мг, 6,25 мг, 12,5 мг, 25 мг; капсулы 6,25 мг, 12,5 мг, 25 мг</td>
+            <td><strong>3,125–6,25 мг 2 раза в сутки</strong> с последующим постепенным титрованием дозы до достижения целевой <strong>ЧСС 60–70 уд/мин</strong> под контролем АД (максимальная суточная доза <strong>50 мг 2 раза в сутки</strong>).</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Ингибиторы АПФ (иАПФ), БРА и антагонисты минералокортикоидных рецепторов (АМР)</h3>
+      <table>
+        <thead>
+          <tr><th>Группа и препарат</th><th>Лекарственные формы</th><th>Сроки назначения и режим дозирования</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>иАПФ:<br>Лизиноприл</strong></td>
+            <td>Таблетки 5 мг, 10 мг, 20 мг</td>
+            <td>При отсутствии противопоказаний: начальная доза внутрь <strong>2,5–5 мг в сутки</strong>, рекомендуемая целевая доза — <strong>10 мг в сутки</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>иАПФ:<br>Рамиприл</strong></td>
+            <td>Таблетки 1,25 мг; таблетки (капсулы) 2,5 мг, 5 мг, 10 мг</td>
+            <td>Назначается <strong>через 48 часов от начала развития ИМ</strong>: начальная доза внутрь <strong>1,25–2,5 мг 1 раз в сутки</strong>, рекомендуемая целевая доза — <strong>10 мг 1 раз в сутки</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>иАПФ:<br>Каптоприл</strong></td>
+            <td>Таблетки 25 мг, 50 мг</td>
+            <td>Назначается внутрь (в т. ч. на старте при необходимости титрации короткодействующим иАПФ, начальная доза 6,25–12,5 мг 3 раза/сут с титрацией до 25–50 мг 3 раза/сут под контролем АД).</td>
+          </tr>
+          <tr>
+            <td><strong>БРА:<br>Валсартан</strong></td>
+            <td>Таблетки, покрытые оболочкой, 80 мг, 160 мг</td>
+            <td>При непереносимости иАПФ или для продолжения ранее применявшейся терапии: начальная доза внутрь <strong>20–40 мг 1 раз в сутки</strong>, рекомендуемая доза — <strong>80–320 мг 1 раз в сутки</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>АМР (со 2 суток):<br>Спиронолактон</strong></td>
+            <td>Таблетки 25 мг, 50 мг; табл., покрытые оболочкой, 25 мг, 100 мг; капсулы 25 мг, 50 мг, 100 мг</td>
+            <td>Назначается <strong>со 2 суток</strong> при наличии показаний (<strong>ФВ ЛЖ &lt; 40%</strong>, наличие <strong>сердечной недостаточности</strong> или <strong>сахарного диабета</strong>): <strong>12,5–50 мг 1 раз в сутки</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>АМР (со 2 суток):<br>Эплеренон</strong></td>
+            <td>Таблетки, покрытые пленочной оболочкой, 25 мг, 50 мг</td>
+            <td>Назначается <strong>со 2 суток</strong> при наличии показаний (<strong>ФВ ЛЖ &lt; 40%</strong>, наличие <strong>СН</strong> или <strong>СД</strong>): <strong>25–50 мг 1 раз в сутки</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Липидснижающая терапия: статины, эзетимиб и ингибиторы/блокаторы синтеза PCSK9</h3>
+      <ul>
+        <li><strong>Целевой уровень ХС-ЛПНП:</strong> снижение на <strong>≥ 50%</strong> от исходного и достижение значения <strong>&lt; 1,4 ммоль/л</strong> (для пациентов с повторным сосудистым событием в течение 2 лет на фоне максимально переносимой терапии статинами — целевой уровень <strong>&lt; 1,0 ммоль/л</strong>).</li>
+        <li><strong>Стартовая высокоинтенсивная терапия статинами (в стационаре при отсутствии противопоказаний назначается один из ЛП):</strong>
+          <ul>
+            <li><strong>Аторвастатин</strong> (таблетки, покрытые оболочкой, 10 мг, 20 мг, 40 мг) — <strong>80 мг в сутки</strong> внутрь однократно;</li>
+            <li><strong>Розувастатин</strong> (таблетки, покрытые оболочкой, 10 мг, 20 мг) — <strong>20–40 мг в сутки</strong> внутрь однократно.</li>
+          </ul>
+        </li>
+        <li><strong>Этапное добавление эзетимиба:</strong>
+          <ul>
+            <li>Через <strong>4–6 недель после выписки</strong> из стационара выполняется контроль липидограммы.</li>
+            <li>При недостижении целевого уровня ХС-ЛПНП <strong>&lt; 1,4 ммоль/л</strong> на фоне приема максимально рекомендуемой и (или) переносимой дозы статина к терапии добавляется <strong>эзетимиб</strong> (таблетки 10 мг) по <strong>10 мг 1 раз в сутки</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Третья ступень (при недостижении целевого ХС-ЛПНП на фоне комбинации статин + эзетимиб):</strong> добавление блокатора синтеза или ингибитора PCSK9:
+          <ul>
+            <li><strong>Инклисиран</strong> (предпочтительно): 284 мг (1,5 мл) п/к однократно, повторно через 3 месяца, далее каждые 6 месяцев;</li>
+            <li><strong>Алирокумаб:</strong> 75–150 мг п/к каждые 2 недели или 300 мг 1 раз в месяц;</li>
+            <li><strong>Эволокумаб:</strong> 140 мг п/к каждые 2 недели или 420 мг 1 раз в месяц.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- РАЗДЕЛ 8 -->
+    <section id="sec8" class="section">
+      <h2>8. Ведение осложнений ОКС и реабилитация</h2>
+      <ul>
+        <li><strong>Острая левожелудочковая недостаточность (отек легких):</strong> придание возвышенного положения, оксигенотерапия (при SpO₂ &lt; 90% или PaO₂ &lt; 60 мм рт. ст.), неинвазивная вентиляция легких (CPAP/BiPAP) при сохраняющейся гипоксемии/тахипноэ, петлевые диуретики (фуросемид в/в), в/в нитраты при САД &gt; 110 мм рт. ст.</li>
+        <li><strong>Кардиогенный шок (Killip IV):</strong> экстренная реваскуляризация (ЧКВ) инфаркт-связанной артерии; инотропная и вазопрессорная поддержка (норэпинефрин как вазопрессор первой линии для поддержания САД ≥ 85–90 мм рт. ст., добутамин для улучшения сократимости); при рефрактерном шоке — механическая поддержка кровообращения (ВА-ЭКМО и др.).</li>
+        <li><strong>Жизнеугрожающие аритмии:</strong> при ФЖ или ЖТ с нестабильной гемодинамикой — немедленная дефибрилляция / синхронизированная ЭКВ 200 Дж; при рецидивирующей ЖТ — амиодарон в/в, коррекция электролитов (K⁺ &gt; 4,0–4,5 ммоль/л, Mg²⁺ &gt; 1,0 ммоль/л), исключение продолжающейся ишемии.</li>
+        <li><strong>Медицинская реабилитация и диспансерное наблюдение:</strong> ранняя активизация в стационаре; направление на стационарный/амбулаторный этап кардиореабилитации; постановка на диспансерный учет у врача-кардиолога / врача общей практики с контролем липидного профиля через 4–6 недель, гликемии, АД, ЧСС и приверженности к ДДАТ.</li>
+      </ul>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР ВЫСОКОЧУВСТВИТЕЛЬНОГО ТРОПОНИНА -->
+    <section id="sec_trop" class="section">
+      <h2>★ Интерактивный калькулятор высокочувствительного тропонина (hs-cTn)</h2>
+      <p>Выберите тест-систему и алгоритм (0/1 ч или 0/2 ч), введите значения hs-cTn (нг/л) для автоматической интерпретации:</p>
+      <div class="grid-2">
+        <div class="card-panel">
+          <div class="form-group">
+            <label for="t_assay">Тест-система высокочувствительного тропонина:</label>
+            <select id="t_assay" onchange="calcTrop()"></select>
+          </div>
+          <div class="form-group">
+            <label for="t_algo">Алгоритм оценки:</label>
+            <select id="t_algo" onchange="updateTropLabels(); calcTrop()">
+              <option value="01">0 ч / 1 ч (ускоренный алгоритм)</option>
+              <option value="02">0 ч / 2 ч (стандартный ускоренный алгоритм)</option>
+            </select>
+          </div>
+          <label class="chk-item" style="margin-top:10px;">
+            <input type="checkbox" id="t_onset3h" onchange="calcTrop()">
+            Длительность симптомов (боли) &gt; 3 часов от начала (для однократного исключения при «очень низком» 0 ч)
+          </label>
+        </div>
+        <div class="card-panel">
+          <div class="form-group">
+            <label for="t_0">Исходное значение — 0 ч (нг/л):</label>
+            <input type="number" id="t_0" step="0.1" min="0" placeholder="Например: 8" oninput="calcTrop()">
+          </div>
+          <div class="form-group">
+            <label for="t_d" id="t_d_label">Повторное значение — 1 ч (нг/л):</label>
+            <input type="number" id="t_d" step="0.1" min="0" placeholder="Оставьте пустым для оценки только 0 ч" oninput="calcTrop()">
+          </div>
+          <div class="form-group">
+            <label for="t_3">Дополнительное значение — 3 ч (нг/л, для «серой зоны»):</label>
+            <input type="number" id="t_3" step="0.1" min="0" placeholder="Опционально (правило &gt; 50%)" oninput="calcTrop()">
+          </div>
+        </div>
+      </div>
+      <div id="tropOutput" class="result-banner box"></div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР GRACE -->
+    <section id="sec_grace" class="section">
+      <h2>★ Интерактивный калькулятор шкалы риска GRACE</h2>
+      <p>Введите исходные данные пациента при поступлении для оценки риска госпитальной / 6-месячной летальности и определения тактики при ОКСбпST:</p>
+      <div class="grid-2">
+        <div class="card-panel">
+          <div class="form-group">
+            <label for="g_age">Возраст (лет):</label>
+            <input type="number" id="g_age" value="62" min="18" max="120" oninput="calcGRACE()">
+          </div>
+          <div class="form-group">
+            <label for="g_hr">Частота сердечных сокращений (ЧСС, уд/мин):</label>
+            <input type="number" id="g_hr" value="84" min="20" max="260" oninput="calcGRACE()">
+          </div>
+          <div class="form-group">
+            <label for="g_sbp">Систолическое АД (САД, мм рт. ст.):</label>
+            <input type="number" id="g_sbp" value="130" min="40" max="300" oninput="calcGRACE()">
+          </div>
+          <div class="form-group">
+            <label for="g_creat">Креатинин сыворотки (мкмоль/л):</label>
+            <input type="number" id="g_creat" value="95" min="20" max="1500" oninput="calcGRACE()">
+            <small style="color:var(--muted);" id="creat_mg_hint">Эквивалент: 1.07 мг/дл (пересчет: мкмоль/л ÷ 88.4)</small>
+          </div>
+        </div>
+        <div class="card-panel">
+          <div class="form-group">
+            <label for="g_killip">Класс острой сердечной недостаточности (Killip):</label>
+            <select id="g_killip" onchange="calcGRACE()">
+              <option value="0">Класс I — Нет признаков СН (0 баллов)</option>
+              <option value="20">Класс II — Влажные хрипы &lt; 50% легких / III тон (+20 баллов)</option>
+              <option value="39">Класс III — Отек легких &gt; 50% легочных полей (+39 баллов)</option>
+              <option value="59">Класс IV — Кардиогенный шок (+59 баллов)</option>
+            </select>
+          </div>
+          <label class="chk-item" style="margin-top:16px;">
+            <input type="checkbox" id="g_arrest" onchange="calcGRACE()">
+            Остановка кровообращения при поступлении (+39 баллов)
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" id="g_st" onchange="calcGRACE()">
+            Девиация (элевация или депрессия) сегмента ST на ЭКГ (+28 баллов)
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" id="g_trop" onchange="calcGRACE()">
+            Повышение уровня кардиоспецифических биомаркеров (тропонина) (+14 баллов)
+          </label>
+        </div>
+      </div>
+      <div id="graceOutput" class="result-banner box"></div>
+    </section>
+  </main>
+
+  <footer>
+    Подготовлено Герасимёнком Дмитрием Станиславовичем, Минск, БГМУ | <a href="mailto:modimu@mail.ru">modimu@mail.ru</a>
+  </footer>
+</div>
+
+<script>
+  const EXTRA_LEADS = [
+    ["V7–V9 (задние грудные)", "Подозрение на задний (базальный) ИМ: депрессия ST ≥ 0,5 мм в V1–V3 (особенно при высоком зубце R и положительном T в V1–V2).", "Элевация ST ≥ 0,5 мм (≥ 1,0 мм у мужчин < 40 лет)."],
+    ["V3R–V4R (правые грудные)", "Нижний ИМ (элевация ST в II, III, aVF) — для своевременного выявления ИМ правого желудочка (ПЖ).", "Элевация ST ≥ 0,5 мм (≥ 1,0 мм у мужчин < 30 лет)."]
+  ];
+
+  const ST_ELEV = [
+    ["Все отведения (кроме V2–V3)", "≥ 1,0 мм (0,1 мВ)"],
+    ["V2–V3 у мужчин ≥ 40 лет", "≥ 2,0 мм (0,2 мВ)"],
+    ["V2–V3 у мужчин < 40 лет", "≥ 2,5 мм (0,25 мВ)"],
+    ["V2–V3 у женщин (независимо от возраста)", "≥ 1,5 мм (0,15 мВ)"]
+  ];
+
+  const PATH_Q = [
+    ["V2–V3", "Любой зубец Q продолжительностью ≥ 0,02 с или комплекс QS."],
+    ["I, II, aVL, aVF, V4–V6", "Зубец Q ≥ 0,03 с и глубиной ≥ 1 мм (0,1 мВ) или комплекс QS в любых 2 смежных отведениях группы."],
+    ["V1–V2", "Зубец R ≥ 0,04 с и соотношение R/S ≥ 1 с положительным зубцом T (эквивалент заднего/базального ИМ при отсутствии нарушений проводимости)."]
+  ];
+
+  const MI_TYPES = [
+    ["Тип 1", "Спонтанный ИМ", "Разрыв или эрозия атеросклеротической бляшки с тромбозом коронарной артерии (КА). Повышение/снижение cTn (> 99-го перцентиля) + симптомы ишемии / ЭКГ / визуализация / тромб на КАГ."],
+    ["Тип 2", "Вторичный ИМ (дисбаланс)", "Дисбаланс между доставкой и потребностью миокарда в кислороде (тахиаритмия, тяжелая анемия, шок, спазм/диссекция КА, гипертонический криз) без острого атеротромбоза."],
+    ["Тип 3", "Смертельный ИМ", "Внезапная сердечная смерть с симптомами ишемии и новыми ишемическими изменениями ЭКГ (или ФЖ), наступившая до забора крови или до повышения уровня cTn."],
+    ["Тип 4a", "ЧКВ-ассоциированный ИМ", "Повышение cTn > 5× от 99-го перцентиля (или > 20% при исходно повышенном стабильном cTn) + ишемические изменения ЭКГ, новые Q, потеря проходимости ветви или визуализация потери жизнеспособного миокарда."],
+    ["Тип 4b", "Тромбоз стента", "ИМ, связанный с подтвержденным на КАГ или аутопсии тромбозом коронарного стента (критерии как при типе 1)."],
+    ["Тип 4c", "Рестеноз стента", "Рестеноз в стенте или после баллонной ангиопластики (≥ 50%) при отсутствии других причин (критерии как при типе 1)."],
+    ["Тип 5", "КШ-ассоциированный ИМ", "После коронарного шунтирования: повышение cTn > 10× от 99-го перцентиля + новые патологические Q, окклюзия шунта/нативной КА или визуализация новой потери миокарда."]
+  ];
+
+  const TROP_ASSAYS = [
+    ["roche", "hs-cTnT (Roche Elecsys)", 14, [5, 12, 3, 52, 5], [5, 14, 4, 52, 10]],
+    ["abbott", "hs-cTnI (Abbott Architect)", 26, [4, 5, 2, 64, 6], [4, 6, 2, 64, 15]],
+    ["siemens_c", "hs-cTnI (Siemens Centaur)", 47, [3, 6, 3, 120, 12], [3, 8, 7, 120, 20]],
+    ["siemens_a", "hs-cTnI (Siemens Atellica)", 45, [3, 6, 3, 120, 12], [3, 8, 7, 120, 20]],
+    ["beckman", "hs-cTnI (Beckman Coulter Access)", 18, [4, 5, 4, 50, 15], [4, 5, 5, 50, 20]],
+    ["ortho", "hs-cTnI (Ortho Clinical VITROS)", 11, [1, 2, 1, 40, 4], [1, 2, 1, 40, 4]],
+    ["quidel", "hs-cTnI (Quidel TriageTrue)", 20, [4, 5, 3, 60, 8], [4, 5, 3, 60, 8]],
+    ["pathfast", "hs-cTnI (LSI Medience PATHFAST)", 29, [3, 4, 3, 90, 20], [3, 4, 3, 90, 20]]
+  ];
+
+  const ANTICOAG_ROWS = [
+    ["НФГ (гепарин)", "Догоспитально / консервативно: 60–70 МЕ/кг в/в болюс (макс. 4000 МЕ), далее 12–15 МЕ/кг/ч (макс. 1000 МЕ/ч) 24–48 ч. ЧКВ: 70–100 МЕ/кг (50–70 МЕ/кг с IIb/IIIa).", "АЧТВ в 1,5–2,5× выше нормы (3, 6, 12, 24 ч); при ЧКВ АВСК 250–350 с (200–250 с с IIb/IIIa); доп. введение при АВСК &lt; 250 с."],
+    ["Эноксапарин", "ТЛТ / консервативно (&lt; 75 лет): 30 мг в/в болюс, через 15 мин 1 мг/кг п/к каждые 12 ч (≤ 8 дн., первые 2 п/к ≤ 100 мг). ≥ 75 лет: без в/в болюса, 0,75 мг/кг п/к каждые 12 ч (≤ 75 мг). ЧКВ: 0,5 мг/кг в/в.", "КК 15–30 мл/мин: 1 мг/кг (при ТЛТ) или 0,75 мг/кг (при ОКСбпST) п/к 1 раз/сут. При ЧКВ — только если уже получал п/к в последние 12 ч."],
+    ["Фондапаринукс", "ОКСбпST (консервативно): 2,5 мг п/к 1 раз/сут до 8 дн. После ТЛТ стрептокиназой: 2,5 мг в/в болюс, со 2-х суток 2,5 мг п/к 1 раз/сут до 8 дн.", "Не используется как единственный антикоагулянт при первичном ЧКВ (риск тромбоза катетера); перед ЧКВ добавляется НФГ."],
+    ["Бивалирудин", "ЧКВ при ГИТ в анамнезе: 0,75 мг/кг в/в болюс, затем инфузия 1,75 мг/кг/ч (не более 4 ч после ЧКВ).", "Препарат выбора при гепарин-индуцированной тромбоцитопении (ГИТ)."]
+  ];
+
+  function fillTable(id, headers, rows) {
+    const t = document.getElementById(id);
+    if (!t) return;
+    t.innerHTML = '<thead><tr>' + headers.map(h => '<th>' + h + '</th>').join('') + '</tr></thead>' +
+      '<tbody>' + rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody>';
+  }
+
+  function initTablesAndSelects() {
+    fillTable('tblExtraLeads', ['Дополнительные отведения', 'Показания к записи', 'Диагностический критерий'], EXTRA_LEADS);
+    fillTable('tblAnticoag', ['Препарат', 'Режимы дозирования (ТЛТ, консервативно, ЧКВ)', 'Контроль и особенности'], ANTICOAG_ROWS);
+    fillTable('tblStElev', ['Отведения', 'Порог элевации сегмента ST'], ST_ELEV);
+    fillTable('tblPathQ', ['Отведения', 'Критерии патологического зубца Q'], PATH_Q);
+    fillTable('tblMiTypes', ['Тип ИМ', 'Название', 'Основные диагностические критерии'], MI_TYPES);
+
+    const tropRows = TROP_ASSAYS.map(a => [
+      '<strong>' + a[1] + '</strong><br><small>99-й перц.: ' + a[2] + ' нг/л</small>',
+      '&lt; ' + a[3][0],
+      '&lt; ' + a[3][1] + ' и Δ1ч &lt; ' + a[3][2],
+      '≥ ' + a[3][3] + ' или Δ1ч ≥ ' + a[3][4],
+      '&lt; ' + a[4][1] + ' и Δ2ч &lt; ' + a[4][2],
+      '≥ ' + a[4][3] + ' или Δ2ч ≥ ' + a[4][4]
+    ]);
+    fillTable('tblTrop', [
+      'Тест-система (нг/л)',
+      'Очень низкий (0 ч)*',
+      '0/1 ч: Исключение',
+      '0/1 ч: Подтверждение',
+      '0/2 ч: Исключение',
+      '0/2 ч: Подтверждение'
+    ], tropRows);
+
+    const sel = document.getElementById('t_assay');
+    sel.innerHTML = TROP_ASSAYS.map((a, i) => '<option value="' + i + '">' + a[1] + ' (99-й перц.: ' + a[2] + ' нг/л)</option>').join('');
+  }
+
+  function updateTropLabels() {
+    const is01 = document.getElementById('t_algo').value === '01';
+    document.getElementById('t_d_label').textContent = is01
+      ? 'Повторное значение — 1 ч (нг/л):'
+      : 'Повторное значение — 2 ч (нг/л):';
+  }
+
+  function calcTrop() {
+    const idx = parseInt(document.getElementById('t_assay').value, 10) || 0;
+    const assay = TROP_ASSAYS[idx];
+    const p99 = assay[2];
+    const algo = document.getElementById('t_algo').value;
+    const thr = algo === '01' ? assay[3] : assay[4];
+    const labelT = algo === '01' ? '1 ч' : '2 ч';
+    const onset3h = document.getElementById('t_onset3h').checked;
+
+    const v0Raw = document.getElementById('t_0').value;
+    const vdRaw = document.getElementById('t_d').value;
+    const v3Raw = document.getElementById('t_3').value;
+    const out = document.getElementById('tropOutput');
+
+    if (v0Raw === '') {
+      out.className = 'result-banner box';
+      out.innerHTML = 'Введите исходное значение тропонина (0 ч) для оценки по алгоритму <strong>' + assay[1] + '</strong>.';
+      return;
+    }
+
+    const v0 = parseFloat(v0Raw);
+    const hasD = vdRaw !== '';
+    const vd = hasD ? parseFloat(vdRaw) : null;
+    const has3 = v3Raw !== '';
+    const v3 = has3 ? parseFloat(v3Raw) : null;
+
+    if (has3 && v3 !== null) {
+      const pct = v0 > 0 ? Math.abs(v3 - v0) / v0 * 100 : (v3 > 0 ? 100 : 0);
+      const isNorm0 = v0 <= p99;
+      const limit = isNorm0 ? 50 : 20;
+      if (v3 > p99 && pct > limit) {
+        out.className = 'result-banner box-alert';
+        out.innerHTML = '<div class="score-big">ИМ подтвержден (правило 3-го часа)</div>' +
+          '<div>• Изменение 0 ч → 3 ч: <strong>' + pct.toFixed(1) + '%</strong> (превышает порог &gt; ' + limit + '% при ' + (isNorm0 ? 'исходно нормальном' : 'исходно повышенном') + ' hs-cTn).</div>' +
+          '<div>• Рекомендовано ведение как ИМбпST (при наличии клинико-инструментальных признаков ишемии).</div>';
+      } else {
+        out.className = 'result-banner box-ok';
+        out.innerHTML = '<div class="score-big">ИМ исключен / стабильное повреждение (3 ч)</div>' +
+          '<div>• Изменение 0 ч → 3 ч: <strong>' + pct.toFixed(1) + '%</strong> (не превышает порог &gt; ' + limit + '%).</div>' +
+          '<div>• При отсутствии динамики ЭКГ и ишемии оцените альтернативные причины боли в груди.</div>';
+      }
+      return;
+    }
+
+    if (v0 >= thr[3]) {
+      out.className = 'result-banner box-alert';
+      out.innerHTML = '<div class="score-big">ИМ подтвержден (Rule-in по 0 ч)</div>' +
+        '<div>• Исходный уровень hs-cTn <strong>' + v0 + ' нг/л</strong> ≥ порога подтверждения (<strong>' + thr[3] + ' нг/л</strong>) для ' + assay[1] + '.</div>' +
+        '<div>• Высокая вероятность ИМбпST — показано стационарное лечение и ранняя инвазивная стратегия.</div>';
+      return;
+    }
+
+    if (!hasD) {
+      if (v0 < thr[0] && onset3h) {
+        out.className = 'result-banner box-ok';
+        out.innerHTML = '<div class="score-big">ИМ исключен (однократный забор 0 ч)</div>' +
+          '<div>• Значение <strong>' + v0 + ' нг/л</strong> &lt; ' + thr[0] + ' нг/л при давности симптомов &gt; 3 часов.</div>' +
+          '<div>• Повторный забор по алгоритму ' + (algo === '01' ? '0/1 ч' : '0/2 ч') + ' не требуется (при отсутствии ишемических изменений на ЭКГ).</div>';
+      } else if (v0 < thr[0] && !onset3h) {
+        out.className = 'result-banner box-warn';
+        out.innerHTML = '<div class="score-big">Требуется повторный забор (' + labelT + ')</div>' +
+          '<div>• Значение <strong>' + v0 + ' нг/л</strong> очень низкое (&lt; ' + thr[0] + ' нг/л), но симптомы длятся ≤ 3 ч — повторите анализ через <strong>' + labelT + '</strong>.</div>';
+      } else {
+        out.className = 'result-banner box-warn';
+        out.innerHTML = '<div class="score-big">Требуется повторный забор (' + labelT + ')</div>' +
+          '<div>• По одному значению <strong>' + v0 + ' нг/л</strong> решение не принимается. Введите результат через <strong>' + labelT + '</strong>.</div>';
+      }
+      return;
+    }
+
+    const delta = Math.abs(vd - v0);
+    if (vd >= thr[3] || delta >= thr[4]) {
+      out.className = 'result-banner box-alert';
+      out.innerHTML = '<div class="score-big">ИМ подтвержден (Rule-in, ' + (algo === '01' ? '0/1 ч' : '0/2 ч') + ')</div>' +
+        '<div>• Уровень ' + labelT + ': <strong>' + vd + ' нг/л</strong> | Дельта Δ: <strong>' + delta.toFixed(1) + ' нг/л</strong> (порог подтверждения: ≥ ' + thr[3] + ' или Δ ≥ ' + thr[4] + ').</div>' +
+        '<div>• Показано ведение как ИМбпST.</div>';
+    } else if (v0 < thr[1] && delta < thr[2]) {
+      out.className = 'result-banner box-ok';
+      out.innerHTML = '<div class="score-big">ИМ исключен (Rule-out, ' + (algo === '01' ? '0/1 ч' : '0/2 ч') + ')</div>' +
+        '<div>• 0 ч: <strong>' + v0 + ' нг/л</strong> (&lt; ' + thr[1] + ') | Дельта Δ: <strong>' + delta.toFixed(1) + ' нг/л</strong> (&lt; ' + thr[2] + ').</div>' +
+        '<div>• При отсутствии ишемии на ЭКГ и низком клиническом риске ИМбпST маловероятен.</div>';
+    } else {
+      out.className = 'result-banner box-warn';
+      out.innerHTML = '<div class="score-big">Серая зона (наблюдение)</div>' +
+        '<div>• 0 ч: <strong>' + v0 + ' нг/л</strong>, ' + labelT + ': <strong>' + vd + ' нг/л</strong> (Δ = <strong>' + delta.toFixed(1) + ' нг/л</strong>).</div>' +
+        '<div>• Повторите hs-cTn через <strong>3 часа</strong> (правило прироста &gt; 50%) и выполните ЭхоКГ.</div>';
+    }
+  }
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('sectionSelect').value = id;
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-target') === id);
+    });
+  }
+
+  function evalTLT() {
+    const absCount = document.querySelectorAll('.tlt-abs:checked').length;
+    const relCount = document.querySelectorAll('.tlt-rel:checked').length;
+    const res = document.getElementById('tltResult');
+    if (absCount > 0) {
+      res.className = 'result-banner box-alert';
+      res.innerHTML = '<strong>ТЛТ АБСОЛЮТНО ПРОТИВОПОКАЗАНА</strong> (выбрано абсолютных противопоказаний: ' + absCount + '). Показана экстренная транспортировка в ЧКВ-центр для выполнения первичного ЧКВ.';
+    } else if (relCount > 0) {
+      res.className = 'result-banner box-warn';
+      res.innerHTML = '<strong>ИМЕЮТСЯ ОТНОСИТЕЛЬНЫЕ ПРОТИВОПОКАЗАНИЯ</strong> (выбрано: ' + relCount + '). Необходима индивидуальная оценка соотношения пользы реперфузии и риска кровотечения; при возможности предпочтительно первичное ЧКВ.';
+    } else {
+      res.className = 'result-banner box-ok';
+      res.innerHTML = '<strong>Заключение:</strong> Абсолютных и относительных противопоказаний не отмечено. При наличии показаний (ОКСпST ≤ 12 ч и невозможности первичного ЧКВ ≤ 120 мин) проведение ТЛТ допустимо.';
+    }
+  }
+
+  function getAgePoints(age) {
+    if (age < 30) return 0; if (age <= 39) return 8; if (age <= 49) return 25;
+    if (age <= 59) return 41; if (age <= 69) return 58; if (age <= 79) return 75;
+    if (age <= 89) return 91; return 100;
+  }
+  function getHRPoints(hr) {
+    if (hr < 50) return 0; if (hr <= 69) return 3; if (hr <= 89) return 9;
+    if (hr <= 109) return 15; if (hr <= 149) return 24; if (hr <= 199) return 38; return 46;
+  }
+  function getSBPPoints(sbp) {
+    if (sbp < 80) return 58; if (sbp <= 99) return 53; if (sbp <= 119) return 43;
+    if (sbp <= 139) return 34; if (sbp <= 159) return 24; if (sbp <= 199) return 10; return 0;
+  }
+  function getCreatPoints(mgdl) {
+    if (mgdl < 0.4) return 1; if (mgdl <= 0.79) return 4; if (mgdl <= 1.19) return 7;
+    if (mgdl <= 1.59) return 10; if (mgdl <= 1.99) return 13; if (mgdl <= 3.99) return 21; return 28;
+  }
+
+  function calcGRACE() {
+    const age = parseFloat(document.getElementById('g_age').value) || 0;
+    const hr = parseFloat(document.getElementById('g_hr').value) || 0;
+    const sbp = parseFloat(document.getElementById('g_sbp').value) || 0;
+    const creatUmol = parseFloat(document.getElementById('g_creat').value) || 0;
+    const creatMgDl = creatUmol / 88.4;
+    document.getElementById('creat_mg_hint').textContent =
+      'Эквивалент: ' + creatMgDl.toFixed(2) + ' мг/дл (пересчет: мкмоль/л ÷ 88.4)';
+    const killip = parseInt(document.getElementById('g_killip').value, 10) || 0;
+    const arrest = document.getElementById('g_arrest').checked ? 39 : 0;
+    const st = document.getElementById('g_st').checked ? 28 : 0;
+    const trop = document.getElementById('g_trop').checked ? 14 : 0;
+    const total = getAgePoints(age) + getHRPoints(hr) + getSBPPoints(sbp) + getCreatPoints(creatMgDl) + killip + arrest + st + trop;
+    const out = document.getElementById('graceOutput');
+    if (total <= 108) {
+      out.className = 'result-banner box-ok';
+      out.innerHTML = '<div class="score-big">Сумма баллов GRACE: ' + total + ' — Низкий риск (≤ 108)</div>' +
+        '<div>• Госпитальная летальность: &lt; 1% | 6-месячная летальность: &lt; 3%</div>' +
+        '<div>• <strong>Тактика при ОКСбпST:</strong> селективная инвазивная стратегия (при отсутствии критериев очень высокого/высокого риска).</div>';
+    } else if (total <= 140) {
+      out.className = 'result-banner box-warn';
+      out.innerHTML = '<div class="score-big">Сумма баллов GRACE: ' + total + ' — Промежуточный риск (109–140)</div>' +
+        '<div>• Госпитальная летальность: 1–3% | 6-месячная летальность: 3–8%</div>' +
+        '<div>• <strong>Тактика при ОКСбпST:</strong> при наличии повышения тропонина или динамики ST-T — ранняя КАГ (&lt; 24 часов).</div>';
+    } else {
+      out.className = 'result-banner box-alert';
+      out.innerHTML = '<div class="score-big">Сумма баллов GRACE: ' + total + ' — Высокий риск (&gt; 140)</div>' +
+        '<div>• Госпитальная летальность: &gt; 3% | 6-месячная летальность: &gt; 8%</div>' +
+        '<div>• <strong>Тактика при ОКСбпST:</strong> показана <strong>ранняя инвазивная стратегия — выполнение КАГ в течение &lt; 24 часов</strong> (при наличии критериев очень высокого риска — немедленно &lt; 2 часов).</div>';
+    }
+  }
+
+  initTablesAndSelects();
+  updateTropLabels();
+  calcTrop();
+  calcGRACE();
+</script>
+</body>
+</html>
